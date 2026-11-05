@@ -1,7 +1,7 @@
 
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:spaceechoes/core/utils/app_assets.dart';
 
 class OnboardingModel {
@@ -123,7 +123,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                           height: 300.h,
                           width: double.infinity,
 
-                          child: SvgPicture.asset(
+                          child: Image.asset(
                             page.imagePath,
                             fit: BoxFit.contain,
                           ),
