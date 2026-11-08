@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
             appBarTheme: const AppBarTheme(centerTitle: true),
-            colorScheme: ColorScheme.fromSeed(seedColor: AppColors.background),
+            colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
           ),
           home: SplashView(),
         );

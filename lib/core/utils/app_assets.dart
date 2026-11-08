@@ -1,8 +1,8 @@
 abstract class AppImages {
-  static final String splash= "assets/images/splash.jpg";
-  static final String onboardingmoon= "assets/images/onboardingmoon.jpg";
-  static final String onboardingmars= "assets/images/onboardingmars.jpg";
-  static final String onboardingdeepspace= "assets/images/onboardingdeepspace.png";
+  static final String splash= "assets/images/hero-planet.jpg";
+  static final String homemoon= "assets/images/moon.jpg";
+  static final String homemars= "assets/images/mars.jpg";
+  static final String homedeepspace= "assets/images/deepspace.jpg";
 
 
 

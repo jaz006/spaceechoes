@@ -1,242 +1,114 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:spaceechoes/core/helper/mynavigator.dart';
 import 'package:spaceechoes/core/utils/app_assets.dart';
+import 'package:spaceechoes/core/utils/app_colors.dart';
+import 'package:spaceechoes/features/home/presention/view/main_view.dart';
 
-class OnboardingModel {
-  final String title;
-  final String description;
-  final String imagePath;
-
-  OnboardingModel({
-    required this.title,
-    required this.description,
-    required this.imagePath,
-  });
-}
-
-class OnboardingView extends StatefulWidget {
+class OnboardingView extends StatelessWidget {
   const OnboardingView({super.key});
-
-  @override
-  State<OnboardingView> createState() => _OnboardingViewState();
-}
-
-class _OnboardingViewState extends State<OnboardingView> {
-  final PageController _pageController = PageController();
-
-  int _currentPage = 0;
-
-  final List<OnboardingModel> pages = [
-    OnboardingModel(
-      title: "Discover the Moon",
-      description:
-          "Explore forgotten lunar missions and uncover the secrets hidden on the Moon.",
-      imagePath: AppImages.onboardingmoon,
-    ),
-
-    OnboardingModel(
-      title: "Become a Mars Explorer",
-      description:
-          "Join exciting missions, explore the Red Planet, and discover what NASA's rovers found.",
-      imagePath: AppImages.onboardingmars,
-    ),
-
-    OnboardingModel(
-      title: "Beyond the Stars",
-      description:
-          "Travel through deep space, explore distant worlds, and uncover the mysteries of the universe.",
-      imagePath: AppImages.onboardingdeepspace,
-    ),
-  ];
-
-  bool get isLastPage => _currentPage == pages.length - 1;
-
-  void _goToNext() {
-    if (isLastPage) {
-      // Navigate to your Welcome or Home screen
-      // Navigator.pushReplacement(...);
-    } else {
-      _pageController.nextPage(
-        duration: const Duration(milliseconds: 500),
-        curve: Curves.easeInOut,
-      );
-    }
-  }
-
-  void _skip() {
-    _pageController.animateToPage(
-      pages.length - 1,
-      duration: const Duration(milliseconds: 500),
-      curve: Curves.easeInOut,
-    );
-  }
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF080D25),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final screenHeight = constraints.maxHeight;
 
-      body: SafeArea(
-        child: Column(
-          children: [
+          return Stack(
+            children: [
+              // Background Image
+              Positioned.fill(
+                child: Image.asset(
+                  AppImages.splash,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.topCenter,
+                ),
+              ),
 
-            // Skip Button
-            Align(
-              alignment: Alignment.topRight,
-              child: ifNotLastPage(),
-            ),
+              // Title
+              Positioned(
+                top: 450.h,
+                left: 15.w,
+                right: 32,
+                child: const Text(
+                  'Universe?',
+                  style: TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.accent,
+                  ),
+                ),
+              ),
 
-            // Pages
-            Expanded(
-              child: PageView.builder(
-                controller: _pageController,
-                itemCount: pages.length,
+              // Description
+              Positioned(
+                top: 522.h,
+                left: 32,
+                right: 32,
+                child: const Text(
+                  "Discover forgotten missions, meet incredible "
+                  "space explorers, and uncover the stories "
+                  "behind NASA's legendary equipment.",
+                  style: TextStyle(
+                    fontSize: 18,
+                    height: 1.2,
+                    color: AppColors.secondarytext,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ),
 
-                onPageChanged: (index) {
-                  setState(() {
-                    _currentPage = index;
-                  });
-                },
-
-                itemBuilder: (context, index) {
-                  final page = pages[index];
-
-                  return Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 28.w,
-                    ),
-
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-
-                        // Space Illustration
-                        SizedBox(
-                          height: 300.h,
-                          width: double.infinity,
-
-                          child: Image.asset(
-                            page.imagePath,
-                            fit: BoxFit.contain,
-                          ),
-                        ),
-
-                        SizedBox(height: 35.h),
-
-                        // Title
-                        Text(
-                          page.title,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 26.sp,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-
-                        SizedBox(height: 15.h),
-
-                        // Description
-                        Text(
-                          page.description,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 15.sp,
-                            height: 1.6,
-                            color: Colors.white70,
-                          ),
-                        ),
+              // Start Journey Button
+              Positioned(
+                bottom: 50.h,
+                left: 32,
+                right: 32,
+                height: 80.h,
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(50),
+                    gradient: const LinearGradient(
+                      colors: [
+                       AppColors.salmonpink,
+                        AppColors.accent,
                       ],
                     ),
-                  );
-                },
-              ),
-            ),
-
-            // Bottom Navigation
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 24.w,
-                vertical: 25.h,
-              ),
-
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-
-                  // Dots
-                  Row(
-                    children: List.generate(
-                      pages.length,
-                      (index) => AnimatedContainer(
-                        duration: const Duration(milliseconds: 300),
-
-                        margin: EdgeInsets.only(right: 6.w),
-
-                        height: 8.h,
-
-                        width: _currentPage == index
-                            ? 28.w
-                            : 8.w,
-
-                        decoration: BoxDecoration(
-                          color: _currentPage == index
-                              ? const Color(0xFF7B61FF)
-                              : Colors.white30,
-
-                          borderRadius: BorderRadius.circular(10),
-                        ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFFFFB6A6)
+                            .withOpacity(0.18),
+                        blurRadius: 25,
+                        spreadRadius: 2,
                       ),
-                    ),
+                    ],
                   ),
-
-                  // Next Button
-                  ElevatedButton(
-                    onPressed: _goToNext,
-
+                  child: ElevatedButton(
+                    onPressed: () {
+                      MyNavigator.goTo(context, toPage: MainView(), type: NavigatorType.pushAndRemoveUntil);
+                    },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF7B61FF),
-                      foregroundColor: Colors.white,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 25.w,
-                        vertical: 12.h,
-                      ),
+                      backgroundColor: Colors.transparent,
+                      shadowColor: Colors.transparent,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(25),
+                        borderRadius: BorderRadius.circular(50),
                       ),
                     ),
-
-                    child: Text(
-                      isLastPage ? "Get Started" : "Next",
+                    child: const Text(
+                      'Start Your Journey',
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontFamily: 'Poppins',
+                        fontWeight: FontWeight.w400,
+                        color: Colors.black,
+                      ),
                     ),
                   ),
-                ],
+                ),
               ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget ifNotLastPage() {
-    if (isLastPage) {
-      return const SizedBox(height: 45);
-    }
-
-    return TextButton(
-      onPressed: _skip,
-      child: const Text(
-        "Skip",
-        style: TextStyle(color: Colors.white70),
+            ],
+          );
+        },
       ),
     );
   }
